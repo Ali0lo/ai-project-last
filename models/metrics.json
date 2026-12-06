@@ -1,0 +1,120 @@
+{
+  "per_country": {
+    "AZ": {
+      "country": "AZ",
+      "cutoff_unit": "dim_score_700",
+      "lower_is_better": false,
+      "rows": 2576,
+      "programs": 1028,
+      "forecasting": {
+        "split": "train=2024, test=2025 (one-step)",
+        "features": [
+          "university_name",
+          "department_name",
+          "score_type",
+          "cut_lag1"
+        ],
+        "baselines": {
+          "persistence": {
+            "mae": 28.61896551724138,
+            "rmse": 41.35815783890267,
+            "r2": 0.9062629928640425,
+            "n": 928
+          }
+        },
+        "models": {
+          "DecisionTree": {
+            "mae": 39.605911717645526,
+            "rmse": 56.08963602466861,
+            "r2": 0.8275933734814025,
+            "n": 928,
+            "vs_baseline_pct": -38.39,
+            "beats_baseline": false
+          },
+          "RandomForest": {
+            "mae": 34.90855850471285,
+            "rmse": 47.13571054627484,
+            "r2": 0.8782444331516632,
+            "n": 928,
+            "vs_baseline_pct": -21.98,
+            "beats_baseline": false
+          },
+          "HistGradientBoosting": {
+            "mae": 36.58792782200931,
+            "rmse": 49.63952611644689,
+            "r2": 0.8649657414330304,
+            "n": 928,
+            "vs_baseline_pct": -27.85,
+            "beats_baseline": false
+          }
+        },
+        "persistence_interval": {
+          "lower_offset": -33.800000000000026,
+          "upper_offset": 57.63000000000002,
+          "coverage": 0.8
+        }
+      },
+      "cold_start": {
+        "split": "GroupShuffleSplit(test_size=0.25) on program_key",
+        "features": [
+          "university_name",
+          "department_name",
+          "score_type",
+          "scholarship_type",
+          "intake_year"
+        ],
+        "train_programs": 771,
+        "test_programs": 257,
+        "baselines": {
+          "global_mean": {
+            "mae": 107.12449477485785,
+            "rmse": 130.46325230337914,
+            "r2": -6.124059789103242e-05,
+            "n": 648
+          },
+          "department_mean": {
+            "mae": 57.36731997911702,
+            "rmse": 82.16199064036849,
+            "r2": 0.6033640272251798,
+            "n": 648
+          }
+        },
+        "models": {
+          "DecisionTree": {
+            "mae": 53.91894293339675,
+            "rmse": 76.07087046553488,
+            "r2": 0.6599936988018609,
+            "n": 648,
+            "vs_baseline_pct": 6.01,
+            "beats_baseline": true
+          },
+          "RandomForest": {
+            "mae": 42.116117769273295,
+            "rmse": 59.79853480134283,
+            "r2": 0.789897471065628,
+            "n": 648,
+            "vs_baseline_pct": 26.59,
+            "beats_baseline": true
+          },
+          "HistGradientBoosting": {
+            "mae": 41.34339408860803,
+            "rmse": 59.09829686603599,
+            "r2": 0.7947892419832572,
+            "n": 648,
+            "vs_baseline_pct": 27.93,
+            "beats_baseline": true
+          }
+        },
+        "shipped_model": {
+          "name": "HistGradientBoosting",
+          "artifact": "models/cutoff_coldstart_AZ.joblib"
+        }
+      },
+      "trained_at": "2026-09-19T08:05:27.955425+00:00",
+      "sklearn_version": "1.9.1"
+    }
+  },
+  "pooled_vs_per_country": {
+    "skipped": "needs at least two countries"
+  }
+}
